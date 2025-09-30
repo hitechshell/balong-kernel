@@ -52,8 +52,8 @@
 #include <osl_spinlock.h>
 
 #include <pmu_balong.h>
-#include <irq_hi6559.h>
-#include <common_hi6559.h>
+#include "irq_hi6559.h"
+#include "common_hi6559.h"
 #include "exc_hi6559.h"
 
 /* 异常状态记录数组，保存0x15~0x0\过温、欠压过压; 1 \过流; 2\rtc; 3\buck短路; 4~11\过流 */

@@ -10,7 +10,7 @@
 #include <osl_types.h>
 #include <osl_sem.h>
 #include <bsp_icc.h>
-#include <cpufreq_balong.h>
+#include "cpufreq_balong.h"
 #include <drv_cpufreq.h>
 
 #ifdef __cplusplus
