@@ -444,7 +444,8 @@ LOCAL_1 int power_off_log_save( void )
     char    buf[128];
     char    *reboot_reason[] = {"LOWBATTERY", "BAD BATTERY", "NORMAL", "OVERTEMP", \
                                     "LOWTEMP", "REBOOT", "RM_CHARGER", "UPDATE", "INVALID"};
-    BATT_LEVEL_ENUM                 battery_level = chg_get_batt_level();
+    //BATT_LEVEL_ENUM                 battery_level = chg_get_batt_level();
+    BATT_LEVEL_ENUM                 battery_level = BATT_LEVEL_4;
     DRV_SHUTDOWN_REASON_ENUM        rb;
 
     getnstimeofday(&ts);
@@ -615,7 +616,8 @@ void drv_shut_down( DRV_SHUTDOWN_REASON_ENUM enReason )
         }
     }
     /*关机充电的情况下，温保过温之后不需要执行关机动作*/
-    if(DRV_START_MODE_CHARGING == chg_get_start_mode() && DRV_SHUTDOWN_TEMPERATURE_PROTECT == enReason)
+    //if(DRV_START_MODE_CHARGING == chg_get_start_mode() && DRV_SHUTDOWN_TEMPERATURE_PROTECT == enReason)
+    if(DRV_START_MODE_CHARGING == DRV_START_MODE_NORMAL && DRV_SHUTDOWN_TEMPERATURE_PROTECT == enReason)
     {
         pr_dbg("NOW is poweroff state no need to shutdown.\n");
         return ;

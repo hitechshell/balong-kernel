@@ -39,27 +39,27 @@ extern "C"
 #if (FEATURE_ON == MBB_COMMON)
 #define    MBB_KEY                             FEATURE_ON         /* 一级宏：按键 */
 #define    MBB_MLOG                            FEATURE_ON         /* 一级宏：mobile log */
-#define    MBB_CHARGE                          FEATURE_ON         /* 一级宏：充电 */
+#define    MBB_CHARGE                          FEATURE_OFF         /* 一级宏：充电 */
 #define    MBB_THERMAL_PROTECT                 FEATURE_ON         /* 一级宏：整机温度保护高级路由降速方案 */
 #define    MBB_THERMAL_PROTECT_SAR             FEATURE_OFF        /* 一级宏：整机温度保护降最大发射功率方案 */
 #define    MBB_WIFI                            FEATURE_ON         /* 一级宏：wifi */
 #define    MBB_FAST_ON_OFF                     FEATURE_OFF        /* 一级宏：快速开关机 */
 #define    MBB_WPG_COMMON                      FEATURE_ON         /* 一级宏：无线协议代码控制 */
 #define    MBB_TOUCHSCREEN_MELFAS              FEATURE_OFF        /* 一级宏：touch驱动 */
-#define    MBB_FEATURE_SD_POLLING              FEATURE_OFF        /* 一级宏：SD卡轮询检测 */
+#define    MBB_FEATURE_SD_POLLING              FEATURE_ON        /* 一级宏：SD卡轮询检测 */
 #define    MBB_FEATURE_PHY_NUM                 FEATURE_ON         /* 一级宏：硬件版本号适配 */
 #define    MBB_REB                             FEATURE_ON         /* 一级宏：软件可靠性 */
 #define    MBB_CTF_COMMON                      FEATURE_OFF        /* 一级宏：CTF特性宏。由于BCM提供的ctf.ko中MBB_CTF_COMMON和MBB_CTF_WIFI_IPV6都是打开的，因此我们代码中这两个宏也应该同时打开或关闭 */
-#define    MBB_FEATURE_CAT_MODULE_SET          FEATURE_OFF        /* 一级宏：单板CAT等级 */
-#define    MBB_SIMLOCK_THREE                   FEATURE_OFF        /* 一级宏：simlock 3.0 */
-#define    MBB_SIMLOCK_FOUR                    FEATURE_ON         /* 一级宏：simlock 4.0 */
+#define    MBB_FEATURE_CAT_MODULE_SET          FEATURE_ON        /* 一级宏：单板CAT等级 */
+#define    MBB_SIMLOCK_THREE                   FEATURE_ON        /* 一级宏：simlock 3.0 */
+#define    MBB_SIMLOCK_FOUR                    FEATURE_OFF         /* 一级宏：simlock 4.0 */
 #define    MBB_USB                             FEATURE_ON         /* 一级宏：USB */
 #define    MBB_DLOAD                           FEATURE_ON         /* 一级宏：升级 */
 #define    MBB_LED                             FEATURE_ON         /* 一级宏：LED */
 #define    MBB_LCD                             FEATURE_OFF        /* 一级宏：LCD */
 #define    MBB_OLED                            FEATURE_OFF        /* 一级宏：OLED */
 #define    MBB_SLIC                            FEATURE_OFF        /* 一级宏：SLIC特性宏 */
-#define    MBB_FEATURE_32K_CLK_SRC             FEATURE_OFF        /* 一级宏：2K时钟源分频 */
+#define    MBB_FEATURE_32K_CLK_SRC             FEATURE_ON        /* 一级宏：2K时钟源分频 */
 #define    MBB_FEATURE_FASTIP                  FEATURE_ON         /* 一级宏：FastIP */
 #define    MBB_ANTENNA                         FEATURE_OFF        /* 一级宏：天线切换 */
 #define    MBB_FEATURE_ETH                     FEATURE_OFF        /* 一级宏：ethernet */
@@ -68,7 +68,7 @@ extern "C"
 #define    MBB_HWTEST                          FEATURE_OFF        /* 一级宏：硬件自检功能 */
 #define    MBB_FEATURE_FILE_OPERATION          FEATURE_ON         /* 一级宏：MLOG文件读取工具宏 */
 #define    MBB_CRADLE_FEATURE                  FEATURE_OFF        /* 一级宏：CRADLE AF35控制编译宏 */
-#define    MBB_OPERATOR_VDF                    FEATURE_ON         /* 一级宏：vodafone操作特性宏 */
+#define    MBB_OPERATOR_VDF                    FEATURE_OFF         /* 一级宏：vodafone操作特性宏 */
 #define    MBB_FASTBOOT_SECURITY               FEATURE_ON         /* 一级宏：关闭fastboot的一些命令，只保留导dump功能，发货前打开 */
 #define    MBB_DLOAD_DOUBLE_PART               FEATURE_ON         /* 一级宏：分区双备份 */
 #define    MBB_FEATURE_ESIM_SWITCH             FEATURE_OFF        /* 一级宏：外置usim和esim切换 */
@@ -121,7 +121,7 @@ extern "C"
 
 /********************************* 二级宏定义 *******************************/
 #if (FEATURE_ON == MBB_KEY)
-#define    MBB_POWER_KEY                       FEATURE_ON         /* 二级宏：power按键 */
+#define    MBB_POWER_KEY                       FEATURE_OFF         /* 二级宏：power按键 */
 #define    MBB_MENU_KEY                        FEATURE_OFF        /* 二级宏：menu按键 */
 #define    MBB_RESET_KEY                       FEATURE_ON         /* 二级宏：reset按键 */
 #define    MBB_WLAN_KEY                        FEATURE_OFF        /* 二级宏：wlan按键 */
@@ -141,14 +141,14 @@ extern "C"
 #define    MBB_CHG_PLATFORM_9X25               FEATURE_OFF        /* 二级宏：9X25特性宏 */
 #define    MBB_CHG_BAT_KNOCK_DOWN              FEATURE_ON         /* 二级宏：是否可拆卸电池,ON:是；OFF:不是；不定义：不带电池 */
 #define    MBB_CHG_LCD                         FEATURE_OFF        /* 二级宏：LCD产品特性宏 */
-#define    MBB_CHG_LED                         FEATURE_ON         /* 二级宏：LED产品特性宏 */
+#define    MBB_CHG_LED                         FEATURE_OFF         /* 二级宏：LED产品特性宏 */
 #define    MBB_CHG_OLED                        FEATURE_OFF        /* 二级宏：OLED产品特性宏 */
-#define    MBB_CHG_TOUCH                       FEATURE_OFF        /* 二级宏：TOHCH产品特性宏 */
+#define    MBB_CHG_TOUCH                       FEATURE_ON        /* 二级宏：TOHCH产品特性宏 */
 #define    MBB_CHG_LINUX                       FEATURE_ON         /* 二级宏：LINUX系统特性宏 */
 #define    MBB_CHG_VXWORKS                     FEATURE_OFF        /* 二级宏：LINUX系统特性宏 */
 #define    MBB_CHG_REX                         FEATURE_OFF        /* 二级宏：REX系统特性宏 */
-#define    MBB_CHG_EXTCHG                      FEATURE_OFF        /* 二级宏：对外充电特性宏 */
-#define    MBB_CHG_WIRELESS                    FEATURE_OFF        /* 二级宏：无线充电特性宏 */
+#define    MBB_CHG_EXTCHG                      FEATURE_ON        /* 二级宏：对外充电特性宏 */
+#define    MBB_CHG_WIRELESS                    FEATURE_ON        /* 二级宏：无线充电特性宏 */
 #define    MBB_CHG_MC2                         FEATURE_ON         /* 二级宏：MC2.0特性宏 */
 #define    MBB_CHG_COMPENSATE                  FEATURE_ON         /* 二级宏：工厂补电特性宏 */
 #define    MBB_CHG_BQ24196                     FEATURE_ON         /* 二级宏：BQ24196充电芯片特性宏 */
@@ -160,8 +160,8 @@ extern "C"
 #define    MBB_CHG_POWER_SUPPLY                FEATURE_ON         /* 二级宏：power supply特性宏 */
 #define    MBB_CHG_COULOMETER                  FEATURE_OFF        /* 二级宏：库仑计特性宏 */
 #define    MBB_CHG_BQ27510                     FEATURE_OFF        /* 二级宏：外置库仑计特性宏 */
-#define    MBB_CHG_HIGH_VOLT_BATT              FEATURE_ON         /* 二级宏：高压电池特性宏 */
-#define    MBB_CHG_BAT_CAPABILITY               1500              /* 二级宏：电池容量 */
+#define    MBB_CHG_HIGH_VOLT_BATT              FEATURE_OFF         /* 二级宏：高压电池特性宏 */
+#define    MBB_CHG_BAT_CAPABILITY               3000              /* 二级宏：电池容量 */
 #define    MBB_CHG_BATT_EXPAND_PROTECT         FEATURE_ON         /* 二级宏：电池膨胀保护 */
 #define    MBB_CHG_USB_TEMPPT_ILIMIT           FEATURE_ON         /* 二级宏：USB端口温度保护 */
 #endif
@@ -212,15 +212,15 @@ extern "C"
 
 #if (FEATURE_ON == MBB_WPG_COMMON)
 #define    MBB_FEATURE_UNI_PS_CALL             FEATURE_OFF        /* 二级宏：拨号 */
-#define    MBB_FEATURE_BIP                     FEATURE_ON         /* 二级宏：BIP特性 */
-#define    MBB_FEATURE_BIP_TEST                FEATURE_ON         /* 二级宏：BIP特性测试宏 */
+#define    MBB_FEATURE_BIP                     FEATURE_OFF         /* 二级宏：BIP特性 */
+#define    MBB_FEATURE_BIP_TEST                FEATURE_OFF         /* 二级宏：BIP特性测试宏 */
 #define    MBB_FEATURE_MPDP                    FEATURE_OFF        /* 二级宏：MPDP特性测试宏 */
 #define    MBB_FEATURE_GATEWAY                 FEATURE_OFF        /* 二级宏：适配网关特性测试宏 */
-#define    MBB_FEATURE_AT_CMD_FILTER           FEATURE_ON         /* 二级宏：屏蔽AT命令宏 */
-#define    MBB_TELSTRA_CUSTOMSIZE              FEATURE_OFF        /* 二级宏：澳大利亚Telstra运营商定制 */
+#define    MBB_FEATURE_AT_CMD_FILTER           FEATURE_OFF         /* 二级宏：屏蔽AT命令宏 */
+#define    MBB_TELSTRA_CUSTOMSIZE              FEATURE_ON        /* 二级宏：澳大利亚Telstra运营商定制 */
 #define    MBB_PCVOICE                         FEATURE_OFF        /* 二级宏：PC语音 */
 #define    MBB_FEATURE_H3G_SIMLOCK             FEATURE_OFF        /* 二级宏：H3G SIMLOCK 定制 */
-#define    MBB_T3402_TIMER_CTL                 FEATURE_OFF        /* 二级宏：T3402超时后才能enable LTE */
+#define    MBB_T3402_TIMER_CTL                 FEATURE_ON        /* 二级宏：T3402超时后才能enable LTE */
 #define    MBB_FEATURE_FAKE_ON_OFF             FEATURE_OFF        /* 二级宏：CFUN10和CFUN11命令控制宏 */
 #define    MBB_FEATURE_CELLROAM                FEATURE_OFF        /* 二级宏：CELLRAOM命令查询国内国外。 */
 #define    MBB_FEATURE_SBM_CUSTOMIZE           FEATURE_OFF        /* 二级宏：日本SBM和Ymobile定制 */
@@ -277,14 +277,14 @@ extern "C"
 #if (FEATURE_ON == MBB_USB)
 #define    MBB_USB_MULTICONFIG                 FEATURE_OFF        /* 二级宏：USB */
 #define    MBB_USB_SECURITY                    FEATURE_ON         /* 二级宏：USB */
-#define    MBB_USB_SD                          FEATURE_OFF        /* 二级宏：USB */
+#define    MBB_USB_SD                          FEATURE_ON        /* 二级宏：USB */
 #define    MBB_USB_CPE                         FEATURE_OFF        /* 二级宏：USB */
-#define    MBB_USB_E5                          FEATURE_ON         /* 二级宏：USB */
+#define    MBB_USB_E5                          FEATURE_OFF         /* 二级宏：USB */
 #define    MBB_USB_HILINK                      FEATURE_OFF        /* 二级宏：USB */
 #define    MBB_USB_STICK                       FEATURE_OFF        /* 二级宏：USB */
-#define    MBB_USB_WINGLE                      FEATURE_OFF        /* 二级宏：USB */
+#define    MBB_USB_WINGLE                      FEATURE_ON        /* 二级宏：USB */
 #define    MBB_USB_CAPABILITY_THREE            FEATURE_OFF        /* 二级宏：USB */
-#define    MBB_USB_CHARGE                      FEATURE_ON         /* 二级宏：USB */
+#define    MBB_USB_CHARGE                      FEATURE_OFF         /* 二级宏：USB */
 #define    MBB_USB_A_TO_MINI_SELECT            FEATURE_OFF        /* 二级宏：USB */
 #define    MBB_USB_FTEN_SWITCH                 FEATURE_OFF        /* 二级宏：丰田usb与micro usb切换 */
 #define    FEATURE_NO_AUTORUN                  FEATURE_OFF        /* 二级宏：vodafone去autorun宏 */
@@ -310,16 +310,16 @@ extern "C"
 #define    MBB_DLOAD_BALONG                    FEATURE_ON         /* 二级宏：balong和高通差异 */
 #define    MBB_DLOAD_LED                       FEATURE_ON         /* 二级宏：升级代码led闪灯 */
 #define    MBB_DLOAD_LCD                       FEATURE_OFF        /* 二级宏：升级代码lcd显示 */
-#define    MBB_DLOAD_BBOU                      FEATURE_ON         /* 二级宏：在线升级 */
-#define    MBB_DLOAD_JFFS2                     FEATURE_ON         /* 二级宏：分区为jffs2文件系统(如webui分区） */
+#define    MBB_DLOAD_BBOU                      FEATURE_OFF         /* 二级宏：在线升级 */
+#define    MBB_DLOAD_JFFS2                     FEATURE_OFF         /* 二级宏：分区为jffs2文件系统(如webui分区） */
 #define    MBB_DLOAD_SDUP                      FEATURE_OFF        /* 二级宏：SD卡升级 */
 #define    MBB_DLOAD_HILINK                    FEATURE_OFF        /* 二级宏：hilink升级 */
-#define    MBB_DLOAD_WINGLE                    FEATURE_OFF        /* 二级宏：wingle升级 */
+#define    MBB_DLOAD_WINGLE                    FEATURE_ON        /* 二级宏：wingle升级 */
 #define    MBB_DLOAD_SOLUTION                  FEATURE_OFF        /* 二级宏：solution升级 */
 #define    MBB_DLOAD_STICK                     FEATURE_OFF        /* 二级宏：STICK升级 */
 #define    MBB_DLOAD_MCPEUP                    FEATURE_OFF        /* 二级宏：AP+Modem形态CPE升级 */
-#define    MBB_DLOAD_E5                        FEATURE_ON         /* 二级宏：E5升级 */
-#define    MBB_DLOAD_AUTO_UPDATE               FEATURE_ON         /* 二级宏：自动恢复升级宏 */
+#define    MBB_DLOAD_E5                        FEATURE_OFF         /* 二级宏：E5升级 */
+#define    MBB_DLOAD_AUTO_UPDATE               FEATURE_OFF         /* 二级宏：自动恢复升级宏 */
 #define    MBB_DLOAD_VER_VERIFY                FEATURE_ON         /* 二级宏：安全升级V1.3宏 */
 #define    MBB_DLOAD_OEM_PART_IM               FEATURE_OFF        /* 二级宏：OEM分区更新改进宏 */
 #define    MBB_DLOAD_SERVER_SIGN               FEATURE_ON         /* 二级宏：服务器签名宏 */
@@ -347,7 +347,7 @@ extern "C"
 #if (FEATURE_ON == MBB_LED)
 #define    MBB_LED_DR                          FEATURE_OFF        /* 二级宏：DR灯 */
 #define    MBB_LED_GPIO                        FEATURE_ON         /* 二级宏：GPIO灯 */
-#define    MBB_LED_UNIFORM                     FEATURE_ON         /* 二级宏：LED归一化 */
+//#define    MBB_LED_UNIFORM                     FEATURE_ON         /* 二级宏：LED归一化 */
 #endif
 
 #if (FEATURE_OFF == MBB_LED)
@@ -406,7 +406,7 @@ extern "C"
 #endif
 
 #if (FEATURE_ON == MBB_TELSTRA_CUSTOMSIZE)
-#define    MBB_DIAL_REJ_50_51_CTL              FEATURE_OFF        /* 三级宏：LTE注册网络以#50或#51拒绝，UE不应发起另一种类型的PDN承载 */
+#define    MBB_DIAL_REJ_50_51_CTL              FEATURE_ON        /* 三级宏：LTE注册网络以#50或#51拒绝，UE不应发起另一种类型的PDN承载 */
 #endif
 
 #if (FEATURE_OFF == MBB_TELSTRA_CUSTOMSIZE)

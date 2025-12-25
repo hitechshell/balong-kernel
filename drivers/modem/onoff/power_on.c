@@ -24,6 +24,8 @@
 #define POWER_SYS_PRIV_RO  (S_IRUSR | S_IRGRP)
 #define POWER_SYS_PRIV_WR  (S_IWUSR | S_IRUGO)
 
+extern unsigned char chg_is_powdown_charging (void);
+
 static power_on_ctrl_s power_item_info = {0}; //lint !e64
 
 static ssize_t his_boot_store_property(struct device *dev,
@@ -92,7 +94,8 @@ static int power_on_log_save( void )
     BATT_LEVEL_ENUM  battery_level;
 
     tm = power_item_info.time;
-    battery_level = chg_get_batt_level();
+    //battery_level = chg_get_batt_level();
+    battery_level = BATT_LEVEL_4;
 
 
     power_on_reason[0] = "Charger";
@@ -268,7 +271,8 @@ static int power_on_timeout_isr( void )
     DRV_RUN_MODE run_mode = get_run_mode();
 
     pr_dbg("power_on_timeout_isr, system had been powered one minute ago\n ");
-    if(chg_is_powdown_charging())
+    //if(chg_is_powdown_charging())
+    if(0)
     {
         pr_dbg("CHG:no need to check c core status!\n ");
         return 0;

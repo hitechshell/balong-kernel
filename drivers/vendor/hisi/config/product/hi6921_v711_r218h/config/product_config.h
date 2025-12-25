@@ -289,10 +289,11 @@
 #endif 
 
 #ifndef BSP_CONFIG_BOARD_E5
+//#define BSP_CONFIG_BOARD_E5
 #endif 
 
-#ifndef BSP_CONFIG_BOARD_R218h
-#define BSP_CONFIG_BOARD_R218h 
+#ifndef BSP_CONFIG_BOARD_WINGLE
+#define BSP_CONFIG_BOARD_WINGLE
 #endif 
 
 #ifndef BSP_HAS_SEC_FEATURE
@@ -328,6 +329,7 @@
 #endif 
 
 #ifndef CONFIG_CSHELL
+#define CONFIG_CSHELL
 #endif 
 
 #ifndef CONFIG_IPF
@@ -455,6 +457,12 @@
 #define ENABLE_SHELL_SYM 
 #endif 
 
+/*
+#ifndef ENABLE_DEBUG
+#define ENABLE_DEBUG 
+#endif 
+*/
+
 #ifndef CCORE_COMPONENTS
 #define CCORE_COMPONENTS bsp_ccore.o gumsp_mcore.o nas_ccore.o rabm_ccore.o gas_ccore.o was_ccore.o ttf_ccore.o ascomm_ccore.o pscomm_ccore.o taf_ccore.o tlas_ccore.o tlnas_ccore.o lmsp_ccore.o gudsp_mcore.o gudsp_comm_RT.o gudsp_mcore_RT.o os_ccore.o 
 #endif 
@@ -517,7 +525,7 @@
 #endif 
 
 #ifndef FEATURE_E5_ONOFF
-#define FEATURE_E5_ONOFF 
+#define FEATURE_E5_ONOFF
 #endif 
 
 #ifndef CONFIG_CCORE_PM
@@ -537,6 +545,7 @@
 #endif 
 
 #ifndef CONFIG_LEDS_CCORE
+#define CONFIG_LEDS_CCORE
 #endif 
 
 #ifndef CONFIG_HAS_CCORE_WAKELOCK
@@ -582,6 +591,8 @@
 #endif 
 
 #ifndef CONFIG_GPIO_EXPANDER
+#define CFG_CONFIG_GPIO_EXPANDER
+#define CONFIG_GPIO_EXPANDER
 #endif 
 
 #ifndef CONFIG_TEMPERATURE_PROTECT
@@ -597,7 +608,7 @@
 #endif 
 
 #ifndef CONFIG_BURN_EFUSE_NANDC
-#define CONFIG_BURN_EFUSE_NANDC 
+//#define CONFIG_BURN_EFUSE_NANDC 
 #endif 
 
 #ifndef CONFIG_DDM
@@ -653,7 +664,7 @@
 #endif 
 
 #ifndef PRODUCT_CFG_PTABLE_VER_NAME
-#define PRODUCT_CFG_PTABLE_VER_NAME "HI6921_V711_E5" 
+#define PRODUCT_CFG_PTABLE_VER_NAME "HI6921_V711_WINGLE" 
 #endif 
 
 #ifndef PRODUCT_CFG_PTABLE_VER_ID			
@@ -765,7 +776,7 @@
 #endif 
 
 #ifndef PRODUCT_CFG_FLASH_RECOVERY_LEN
-#define PRODUCT_CFG_FLASH_RECOVERY_LEN 0x800000 
+#define PRODUCT_CFG_FLASH_RECOVERY_LEN 0x600000 
 #endif 
 
 #ifndef MBB_PTABLE_M3BOOT_LEN
@@ -785,15 +796,11 @@
 #endif 
 
 #ifndef MBB_PTABLE_NVIMAGE_LEN
-#define MBB_PTABLE_NVIMAGE_LEN (0xA00000) 
+#define MBB_PTABLE_NVIMAGE_LEN (0x400000) 
 #endif 
 
 #ifndef MBB_PTABLE_NVDLOAD_LEN
-#define MBB_PTABLE_NVDLOAD_LEN (0x300000) 
-#endif 
-
-#ifndef MBB_PTABLE_NVSYS_LEN
-#define MBB_PTABLE_NVSYS_LEN (0x300000) 
+#define MBB_PTABLE_NVDLOAD_LEN (0x200000) 
 #endif 
 
 #ifndef MBB_PTABLE_NVUPDATE_LEN
@@ -805,11 +812,11 @@
 #endif 
 
 #ifndef MBB_PTABLE_KERNEL_LEN
-#define MBB_PTABLE_KERNEL_LEN (0xA00000) 
+#define MBB_PTABLE_KERNEL_LEN (0x680000) 
 #endif 
 
 #ifndef MBB_PTABLE_KERNELBK_LEN
-#define MBB_PTABLE_KERNELBK_LEN (0xA00000) 
+#define MBB_PTABLE_KERNELBK_LEN (0x680000) 
 #endif 
 
 #ifndef MBB_PTABLE_LOGO_LEN
@@ -817,11 +824,11 @@
 #endif 
 
 #ifndef MBB_PTABLE_M3IMAGE_LEN
-#define MBB_PTABLE_M3IMAGE_LEN (0x100000) 
+#define MBB_PTABLE_M3IMAGE_LEN (0x80000) 
 #endif 
 
 #ifndef MBB_PTABLE_M3IMAGEBK_LEN
-#define MBB_PTABLE_M3IMAGEBK_LEN (0x100000) 
+#define MBB_PTABLE_M3IMAGEBK_LEN (0x0) 
 #endif 
 
 #ifndef MBB_PTABLE_DSP_LEN
@@ -833,7 +840,7 @@
 #endif 
 
 #ifndef MBB_PTABLE_VXWORK_LEN
-#define MBB_PTABLE_VXWORK_LEN (0xC00000) 
+#define MBB_PTABLE_VXWORK_LEN (0xA00000) 
 #endif 
 
 #ifndef MBB_PTABLE_RESERVE1_LEN
@@ -841,39 +848,39 @@
 #endif 
 
 #ifndef MBB_PTABLE_RESERVE2_LEN
-#define MBB_PTABLE_RESERVE2_LEN (0x200000) 
+#define MBB_PTABLE_RESERVE2_LEN (0x000000) 
 #endif 
 
 #ifndef MBB_PTABLE_RESERVE3_LEN
-#define MBB_PTABLE_RESERVE3_LEN (0x500000) 
+#define MBB_PTABLE_RESERVE3_LEN (0x000000) 
 #endif 
 
 #ifndef MBB_PTABLE_OM_LEN
-#define MBB_PTABLE_OM_LEN (0x700000) 
+#define MBB_PTABLE_OM_LEN (0x400000) 
 #endif 
 
 #ifndef MBB_PTABLE_WEBSDK_LEN
-#define MBB_PTABLE_WEBSDK_LEN (0xF00000) 
+#define MBB_PTABLE_WEBSDK_LEN (0x500000) 
 #endif 
 
 #ifndef MBB_PTABLE_WEBUI_LEN
-#define MBB_PTABLE_WEBUI_LEN (0x1E00000) 
+#define MBB_PTABLE_WEBUI_LEN (0xE00000) 
 #endif 
 
 #ifndef MBB_PTABLE_SYSTEM_LEN
-#define MBB_PTABLE_SYSTEM_LEN (0x1900000) 
+#define MBB_PTABLE_SYSTEM_LEN (0xB80000) 
 #endif 
 
 #ifndef MBB_PTABLE_USERDATA_LEN
-#define MBB_PTABLE_USERDATA_LEN (0xF00000) 
+#define MBB_PTABLE_USERDATA_LEN (0x400000) 
 #endif 
 
 #ifndef MBB_PTABLE_BBOU_LEN
-#define MBB_PTABLE_BBOU_LEN (0x4600000) 
+#define MBB_PTABLE_BBOU_LEN (0x2A80000) 
 #endif 
 
 #ifndef MBB_PTABLE_MMC_LEN
-#define MBB_PTABLE_MMC_LEN (0x2300000) 
+#define MBB_PTABLE_MMC_LEN (0x800000) 
 #endif 
 
 #ifndef MBB_PTABLE_CACHE_LEN
@@ -905,11 +912,11 @@
 #endif 
 
 #ifndef PRODUCT_CFG_KERNEL_ENTRY 		
-#define PRODUCT_CFG_KERNEL_ENTRY 		 0x54B08000 
+#define PRODUCT_CFG_KERNEL_ENTRY 		 0x54C08000
 #endif 
 
 #ifndef PRODUCT_KERNEL_PARAMS_PHYS		
-#define PRODUCT_KERNEL_PARAMS_PHYS		 0x54B00100 
+#define PRODUCT_KERNEL_PARAMS_PHYS 0x54c00100
 #endif 
 
 #ifndef ONCHIP_FASTBOOT_ADDR
@@ -965,7 +972,7 @@
 #endif 
 
 #ifndef DDR_MCORE_SIZE
-#define DDR_MCORE_SIZE 0x3800000 
+#define DDR_MCORE_SIZE 0x3900000 
 #endif 
 
 #ifndef DDR_SHARED_MEM_ADDR
@@ -1029,7 +1036,7 @@
 #endif 
 
 #ifndef DDR_ACORE_SIZE
-#define DDR_ACORE_SIZE 0x3400000 
+#define DDR_ACORE_SIZE 0x3300000 
 #endif 
 
 #ifndef DDR_SOCP_ADDR
@@ -1217,7 +1224,7 @@
 #endif 
 
 #ifndef FEATURE_PPP
-#define FEATURE_PPP FEATURE_OFF 
+#define FEATURE_PPP FEATURE_ON
 #endif 
 
 #ifndef FEATURE_PPPOE
@@ -1637,7 +1644,7 @@
 #endif 
 
 #ifndef ZSP_DSP_PRODUCT_FORM		
-#define ZSP_DSP_PRODUCT_FORM		 1 
+#define ZSP_DSP_PRODUCT_FORM		 4 
 #endif 
 
 #ifndef BOARD

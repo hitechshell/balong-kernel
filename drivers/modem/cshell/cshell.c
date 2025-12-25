@@ -638,7 +638,8 @@ int cshell_send_thread(void *arg)
             }
 			if(cshell_get_bit(DIAL_CSHELL))
 			{
-				(void)dialup_hsuart_send(cshell_send_mem->buf, (u32)cshell_send_mem->buf_size);/* 打印函数 */
+				//TODO: check is this function really need?
+				//(void)dialup_hsuart_send(cshell_send_mem->buf, (u32)cshell_send_mem->buf_size);/* 打印函数 */
 			}
 
             ret = (int)cshell_send_mem->buf_size;

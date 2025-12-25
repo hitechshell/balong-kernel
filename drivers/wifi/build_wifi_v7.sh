@@ -15,7 +15,7 @@ echo "[Wi-Fi]: OBB_ANDROID_DIR = ${OBB_ANDROID_DIR}"
 
 #get WIFI_DIR_NAME
 WIFI_DIR_NAME=rtl8192
-OBB_PRODUCT_NAME=hi6921_v711_r218h
+OBB_PRODUCT_NAME=hi6921_v711_wingle
 MBB_WIFI_CHIP2=FEATURE_OFF
 echo "[Wi-Fi]: chip1 = ${WIFI_DIR_NAME}"
 #编译第一个芯片对应的驱动
@@ -34,7 +34,8 @@ if [ "${WIFI_DIR_NAME}" != "FEATURE_OFF" ]; then
         WIFI_DIR_NAME=rtl8189_8192
     fi
     #build wifi
-    cd ./rtl8192_new
+    #cd ./rtl8192_new
+	cd ./rtl_drv
 #	chmod 777 build_wifi_v7.sh
     ./build_wifi_v7.sh
     if [ ! "$?" = "0" ]; then

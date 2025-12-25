@@ -1098,7 +1098,7 @@ DRV_START_MODE_ENUM chg_get_start_mode(void)
 }
 #endif
  
-boolean chg_is_powdown_charging (void)
+unsigned char chg_is_powdown_charging (void)
 {
     DRV_START_MODE_ENUM start_mode = DRV_START_MODE_BUTT;
 

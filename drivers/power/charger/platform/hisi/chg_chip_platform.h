@@ -123,7 +123,7 @@ extern int32_t chg_get_batt_volt_value(void);
 extern int32_t chg_get_temp_value(CHG_PARAMETER_ENUM param_type);
 
 
-extern boolean chg_is_powdown_charging (void);
+extern unsigned char chg_is_powdown_charging (void);
 
 /*****************************************************************************
  º¯ Êý Ãû  : get_chgr_type_from_usb
