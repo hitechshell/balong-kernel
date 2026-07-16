@@ -8,7 +8,11 @@ ldflags()
 		for lib in ncursesw ncurses curses ; do
 			$cc -print-file-name=lib${lib}.${ext} | grep -q /
 			if [ $? -eq 0 ]; then
-				echo "-l${lib}"
+				if [ "${lib}" = "ncursesw" ]; then
+					echo "-lncursesw -ltinfow"
+				else
+					echo "-l${lib}"
+				fi
 				exit
 			fi
 		done
@@ -40,7 +44,7 @@ trap "rm -f $tmp" 0 1 2 3 15
 check() {
         $cc -xc - -o $tmp 2>/dev/null <<'EOF'
 #include CURSES_LOC
-main() {}
+int main() {}
 EOF
 	if [ $? != 0 ]; then
 	    echo " *** Unable to find the ncurses libraries or the"       1>&2
